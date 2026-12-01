@@ -1,0 +1,12 @@
+ESPAÇO EXPRESS — versão pública + administrador
+Requer Node.js 20 ou superior. Não requer npm install.
+No PowerShell, dentro da pasta extraída:
+  $env:ADMIN_PASSWORD = 'escolha-uma-senha-forte-e-unica'
+  node server.js
+Abra http://localhost:3000. Não abra index.html diretamente.
+Clientes consultam sem login. Área administrativa exige somente senha.
+Todos os dados são compartilhados pelo servidor e persistidos em dados.json.
+Atualização automática a cada 5 segundos. Sessão administrativa de 8 horas.
+Não importa automaticamente dados locais da versão anterior. Faça backup de dados.json.
+Para publicar na internet, use HTTPS com proxy reverso, HTTPS_COOKIE=1 e configuração de hospedagem. Não exponha HTTP diretamente. HOST permite configurar a interface de escuta; padrão localhost. Não há integração Supabase nesta versão.
+Imagens/vídeos: 2 MB por arquivo; limite total de requisição de 40 MB. Adequado a protótipo de pequeno porte; para produção considere banco de dados, armazenamento de mídia, contas administrativas individuais e auditoria.
